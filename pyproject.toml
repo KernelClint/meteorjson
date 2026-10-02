@@ -1,11 +1,10 @@
 [project]
-name = "orjson"
+name = "metorjson"
 version = "3.12.0"
-repository = "https://github.com/ijl/orjson"
-description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy"
+description = "Research fork of orjson, a fast Python JSON library"
 requires-python = ">=3.10"
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: Apache Software License",
     "License :: OSI Approved :: MIT License",
@@ -29,15 +28,17 @@ readme = "README.md"
 license = "MPL-2.0 AND (Apache-2.0 OR MIT)"
 
 [project.urls]
-source = "https://github.com/ijl/orjson"
-documentation = "https://github.com/ijl/orjson"
-changelog = "https://github.com/ijl/orjson/blob/master/CHANGELOG.md"
+source = "https://github.com/DarkaMaul/metorjson"
+documentation = "https://github.com/DarkaMaul/metorjson"
+changelog = "https://github.com/DarkaMaul/metorjson/blob/main/CHANGELOG.md"
 
 [build-system]
 build-backend = "maturin"
 requires = ["maturin>=1,<2"]
 
 [tool.maturin]
+# Give the Python package and native extension the fork's public name.
+module-name = "metorjson.metorjson"
 python-source = "pysrc"
 include = [
     { format = "sdist", path = ".cargo/*" },
@@ -94,7 +95,7 @@ minversion = "9.0"
 strict = true
 
 [tool.ruff.lint.isort]
-known-first-party = ["orjson"]
+known-first-party = ["metorjson"]
 
 [tool.mypy]
 python_version = "3.10"
